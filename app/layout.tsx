@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
-const inter = Inter({
+// const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
+const outfit = Outfit({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "BuildBoard",
+  title: "BuildBoard - Share Your",
   description:
     "BuildBoard is a platform for managing and tracking software builds.",
 };
@@ -19,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={cn("h-full", "antialiased", outfit.variable, "font-sans")}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
