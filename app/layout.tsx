@@ -11,9 +11,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "BuildBoard - Share Your",
+  title: "BuildBoard - Share Your Creations, Discover New Launches",
   description:
-    "BuildBoard is a platform for managing and tracking software builds.",
+    "A community platform for creators to showcase their apps, AI tools, SaaS products, and creative projects. Authentic launches, real builders, genuine feedback.",
 };
 
 export default function RootLayout({
