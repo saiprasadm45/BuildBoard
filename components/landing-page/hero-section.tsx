@@ -1,0 +1,59 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+const LiveBadge = () => {
+	return (
+		<Badge
+			variant="outline"
+			className="px-4 py-3 mb-5 text-sm backdrop-blur-sm"
+		>
+			<span className="relative flex w-2 h-2 mr-1 ">
+				<span className="animate-ping w-full h-full rounded-full bg-primary absolute inline-flex opacity-75" />
+				<span className="h-2 w-2 bg-primary rounded-full relative inline-flex" />
+			</span>
+			<span className="text-muted-foreground font-medium">
+				Join thousands of creators sharing their work
+			</span>
+		</Badge>
+	);
+};
+
+const Herosection = () => {
+	return (
+		<section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
+			<div className="wrapper">
+				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-24">
+					<LiveBadge />
+					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 max-w-5xl">
+						Share What You&apos;ve Built, Discover What&apos;s Launching
+					</h1>
+					<p className="text-md sm:text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed">
+						A community platform for creators to showcase their apps, AI tools,
+						SaaS products, and creative projects. Authentic launches, real
+						builders, genuine feedback.
+					</p>
+					<div className="flex flex-col gap-4 sm:flex-row mb-16">
+						<Button
+							render={<Link href="/submit"></Link>}
+							size="lg"
+							className="text-base px-8 shadow-lg"
+						>
+							Share Your Project
+						</Button>
+						<Button
+							render={<Link href="/projects"></Link>}
+							size="lg"
+							className="text-base px-8 shadow-lg"
+							variant="secondary"
+						>
+							Explore Projects
+						</Button>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+};
+
+export default Herosection;
