@@ -1,12 +1,14 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EyeIcon, RocketIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
+import StatCard from "./stats-card";
 
 const LiveBadge = () => {
 	return (
 		<Badge
 			variant="outline"
-			className="px-4 py-3 mb-5 text-sm backdrop-blur-sm"
+			className="px-4 py-3 mb-5 sm:py-4 text-xs sm:text-lg backdrop-blur-sm"
 		>
 			<span className="relative flex w-2 h-2 mr-1 ">
 				<span className="animate-ping w-full h-full rounded-full bg-primary absolute inline-flex opacity-75" />
@@ -18,6 +20,12 @@ const LiveBadge = () => {
 		</Badge>
 	);
 };
+
+const StatsData = [
+	{ icon: RocketIcon, value: "2.5k+", label: "Projects Launched" },
+	{ icon: UserIcon, value: "10k+", label: "Active Creators", hasBorder: true },
+	{ icon: EyeIcon, value: "50k+", label: "Monthly Visitors" },
+];
 
 const Herosection = () => {
 	return (
@@ -35,6 +43,7 @@ const Herosection = () => {
 					</p>
 					<div className="flex flex-col gap-4 sm:flex-row mb-16">
 						<Button
+							nativeButton={false}
 							render={<Link href="/submit"></Link>}
 							size="lg"
 							className="text-base px-8 shadow-lg"
@@ -42,6 +51,7 @@ const Herosection = () => {
 							Share Your Project
 						</Button>
 						<Button
+							nativeButton={false}
 							render={<Link href="/projects"></Link>}
 							size="lg"
 							className="text-base px-8 shadow-lg"
@@ -50,6 +60,11 @@ const Herosection = () => {
 							Explore Projects
 						</Button>
 					</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-2xl w-full ">
+            {StatsData.map((stat)=>(
+            <StatCard key={stat.label} {...stat} />
+          ))}
+          </div>
 				</div>
 			</div>
 		</section>
