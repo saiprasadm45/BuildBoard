@@ -8,7 +8,7 @@ const LiveBadge = () => {
 	return (
 		<Badge
 			variant="outline"
-			className="px-4 py-3 mb-5 sm:py-4 text-xs sm:text-lg backdrop-blur-sm"
+			className="px-4 py-3 mb-7 sm:py-4 text-xs sm:text-lg backdrop-blur-sm"
 		>
 			<span className="relative flex w-2 h-2 mr-1 ">
 				<span className="animate-ping w-full h-full rounded-full bg-primary absolute inline-flex opacity-75" />
@@ -33,15 +33,15 @@ const Herosection = () => {
 			<div className="wrapper">
 				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-24">
 					<LiveBadge />
-					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 max-w-5xl">
-						Share What You&apos;ve Built, Discover What&apos;s Launching
+					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 max-w-5xl">
+						Share What You&apos;ve <span className="text-mauve-600">Built</span>, Discover What&apos;s Launching
 					</h1>
-					<p className="text-md sm:text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed">
+					<p className="text-md sm:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
 						A community platform for creators to showcase their apps, AI tools,
 						SaaS products, and creative projects. Authentic launches, real
 						builders, genuine feedback.
 					</p>
-					<div className="flex flex-col gap-4 sm:flex-row mb-16">
+					<div className="flex flex-col gap-4 sm:flex-row mb-20">
 						<Button
 							nativeButton={false}
 							render={<Link href="/submit"></Link>}
