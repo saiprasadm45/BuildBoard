@@ -1,0 +1,76 @@
+import Link from "next/link";
+import {
+	Card,
+	CardHeader,
+	CardTitle,
+	CardDescription,
+	CardFooter,
+} from "../ui/card";
+import { Badge } from "../ui/badge";
+import { ChevronUpIcon, ChevronDownIcon, StarIcon } from "lucide-react";
+import { Button } from "../ui/button";
+
+type ProductCardProps = {
+	product: {
+		id: number;
+		title: string;
+		description: string;
+		tags: string[];
+		votes: number;
+		isfeatured: boolean;
+	};
+};
+
+export default function ProductCard({ product }: ProductCardProps) {
+	return (
+		<Link href={`/projects/${product.id}`}>
+			<Card className="min-h-[180px] group hover:bg-primary-foreground/10 border-solid border-gray-400 hover:shadow-2xl transition-shadow duration-300">
+				<CardHeader>
+					<div className="flex items-start gap-4">
+						<div className="flex-1 min-w-0">
+							<div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-4 gap-1">
+								<CardTitle className="text-lg font-semibold group-hover:text-primary transition-colors">
+									{product.title}
+								</CardTitle>
+								{product.isfeatured && (
+									<Badge className="gap-1 bg-primary text-primary-foreground">
+										{" "}
+										<StarIcon className="size-5 fill-current" /> Featured
+									</Badge>
+								)}
+							</div>
+							<CardDescription>{product.description}</CardDescription>
+						</div>
+
+						<div className="flex flex-col items-center gap-1 shrink-0">
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								className="h-8 w-8 text-primary hover:bg-primary/20"
+							>
+								<ChevronUpIcon className="h-4 w-4" />
+							</Button>
+							<span>{product.votes}</span>
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								className="h-8 w-8 text-primary hover:bg-primary/20"
+							>
+								<ChevronDownIcon className="h-4 w-4" />
+							</Button>
+						</div>
+					</div>
+				</CardHeader>
+				<CardFooter>
+					<p className="flex gap-2 items-center mt-2 flex-wrap">
+						{product.tags.map((tag) => (
+							<Badge key={tag} variant="secondary">
+								{tag}
+							</Badge>
+						))}
+					</p>
+				</CardFooter>
+			</Card>
+		</Link>
+	);
+}
