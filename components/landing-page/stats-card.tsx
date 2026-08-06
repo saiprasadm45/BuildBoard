@@ -14,7 +14,7 @@ export default function StatCard({
   hasBorder,
 }: StatCardProps) {
   return (
-    <div className={cn("space-y-2", hasBorder && "border-x border-border/50 ")}>
+    <div className={cn("space-y-2", hasBorder && "sm:border-x sm:border-border/50  ")}>
       <div className="flex items-center justify-center gap-2">
         <Icon className="size-5 text-primary" />
         <p className="text-2xl sm:text-3xl font-bold ">{value}</p>
