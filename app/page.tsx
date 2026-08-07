@@ -7,11 +7,10 @@ export default function Home() {
   return (
   
   <>
-
-    {/* <Button variant="outline" size='default' className=" w-fit cursor-pointer">Click Me</Button> */}
   
     <Herosection />
     <FeatureCards />
+    
   </>
 
 
