@@ -15,7 +15,7 @@ const LiveBadge = () => {
 				<span className="h-2 w-2 bg-primary rounded-full relative inline-flex" />
 			</span>
 			<span className="text-muted-foreground font-medium">
-				Join thousands of creators sharing their work
+				A growing community of people who build
 			</span>
 		</Badge>
 	);
@@ -23,8 +23,8 @@ const LiveBadge = () => {
 
 const StatsData = [
 	{ icon: RocketIcon, value: "2.5k+", label: "Projects Launched" },
-	{ icon: UserIcon, value: "10k+", label: "Active Creators", hasBorder: true },
-	{ icon: EyeIcon, value: "50k+", label: "Monthly Visitors" },
+	{ icon: EyeIcon, value: "50k+", label: "Monthly Visitors", hasBorder: true },
+	{ icon: UserIcon, value: "10k+", label: "Active Creators" },
 ];
 
 const Herosection = () => {
@@ -34,22 +34,23 @@ const Herosection = () => {
 				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-24">
 					<LiveBadge />
 					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 max-w-5xl">
-						Share What You&apos;ve <span className="text-mauve-600">Built</span>, Discover What&apos;s Launching
+						Discover what&apos;s being{" "}
+						<span className="bg-gradient-to-r from-neutral-700 via-fuchsia-900 to-mist-700 bg-clip-text text-transparent font-bold">
+							built
+						</span>
+						, Share what you&apos;re{" "}
+						<span className="bg-gradient-to-r from-purple-600 via-blue-500 to-rose-500 bg-clip-text text-transparent font-bold">
+							building
+						</span>
+						.
 					</h1>
-					<p className="text-md sm:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-						A community platform for creators to showcase their apps, AI tools,
-						SaaS products, and creative projects. Authentic launches, real
-						builders, genuine feedback.
+					<p className="text-md sm:text-xl text-muted-foreground mb-7 max-w-2xl leading-relaxed">
+						A place to share the things you’re building — from apps and AI tools
+						to SaaS products and creative side projects. Discover what others
+						are launching, get genuine feedback, and find your next favorite
+						project.
 					</p>
 					<div className="flex flex-col gap-4 sm:flex-row mb-20">
-						<Button
-							nativeButton={false}
-							render={<Link href="/submit"></Link>}
-							size="lg"
-							className="text-base px-8 shadow-lg"
-						>
-							Share Your Project
-						</Button>
 						<Button
 							nativeButton={false}
 							render={<Link href="/projects"></Link>}
@@ -59,12 +60,20 @@ const Herosection = () => {
 						>
 							Explore Projects
 						</Button>
+						<Button
+							nativeButton={false}
+							render={<Link href="/submit"></Link>}
+							size="lg"
+							className="text-base px-8 shadow-lg"
+						>
+							Share Your Project
+						</Button>
 					</div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-2xl w-full ">
-            {StatsData.map((stat)=>(
-            <StatCard key={stat.label} {...stat} />
-          ))}
-          </div>
+					<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-2xl w-full ">
+						{StatsData.map((stat) => (
+							<StatCard key={stat.label} {...stat} />
+						))}
+					</div>
 				</div>
 			</div>
 		</section>
