@@ -9,6 +9,7 @@ import {
 import { Badge } from "../ui/badge";
 import { ChevronUpIcon, ChevronDownIcon, StarIcon } from "lucide-react";
 import { Button } from "../ui/button";
+import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
 	product: {
@@ -22,6 +23,7 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product }: ProductCardProps) {
+	const hasVoted = false;
 	return (
 		<Link href={`/projects/${product.id}`}>
 			<Card className="min-h-[180px] group hover:bg-primary-foreground/10 border-solid border-gray-400 hover:shadow-2xl transition-shadow duration-300">
@@ -46,15 +48,15 @@ export default function ProductCard({ product }: ProductCardProps) {
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								className="h-8 w-8 text-primary hover:bg-primary/20"
+								className={cn("h-8 w-8 text-primary", hasVoted ? " bg-primary/10 hover:bg-primary/20 text-primary" : "hover:bg-primary/10 hover:text-primary")}
 							>
 								<ChevronUpIcon className="h-4 w-4" />
 							</Button>
-							<span>{product.votes}</span>
+							<span className="text-sm font-semibold transition-colors text-foreground">{product.votes}</span>
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								className="h-8 w-8 text-primary hover:bg-primary/20"
+								className={cn("h-8 w-8 text-primary", hasVoted ? "hover:text-destructive" : "opacity-50 cursor-not-allowed")}
 							>
 								<ChevronDownIcon className="h-4 w-4" />
 							</Button>
