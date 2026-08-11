@@ -10,17 +10,20 @@ import { Badge } from "../ui/badge";
 import { ChevronUpIcon, ChevronDownIcon, StarIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import { InferSelectModel } from "drizzle-orm";
+import { products } from "@/db/schema";
 
-type ProductCardProps = {
-	product: {
-		id: number;
-		title: string;
-		description: string;
-		tags: string[];
-		votes: number;
-		isfeatured: boolean;
-	};
-};
+type Product = InferSelectModel<typeof products>
+// type ProductCardProps = {
+// 	product: {
+// 		id: number;
+// 		name: string;
+// 		description: string;
+// 		tags: string[];
+// 		voteCount: number;
+// 		isfeatured: boolean;
+// 	};
+// };
 
 export default function ProductCard({ product }: ProductCardProps) {
 	const hasVoted = false;
@@ -32,9 +35,9 @@ export default function ProductCard({ product }: ProductCardProps) {
 						<div className="flex-1 min-w-0">
 							<div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-4 gap-1">
 								<CardTitle className="text-lg font-semibold group-hover:text-primary transition-colors">
-									{product.title}
+									{product.name}
 								</CardTitle>
-								{product.isfeatured && (
+								{product.voteCount > 100  && (
 									<Badge className="gap-1 bg-primary text-primary-foreground">
 										{" "}
 										<StarIcon className="size-5 fill-current" /> Featured
@@ -52,7 +55,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 							>
 								<ChevronUpIcon className="h-4 w-4" />
 							</Button>
-							<span className="text-sm font-semibold transition-colors text-foreground">{product.votes}</span>
+							<span className="text-sm font-semibold transition-colors text-foreground">{product.voteCount}</span>
 							<Button
 								variant="ghost"
 								size="icon-sm"
@@ -63,7 +66,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 						</div>
 					</div>
 				</CardHeader>
-				<CardFooter>
+				<CardFooter className="bg-background/50">
 					<p className="flex gap-2 items-center mt-2 flex-wrap">
 						{product.tags.map((tag) => (
 							<Badge key={tag} variant="secondary">
