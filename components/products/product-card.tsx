@@ -25,7 +25,7 @@ type Product = InferSelectModel<typeof products>
 // 	};
 // };
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product }: Product) {
 	const hasVoted = false;
 	return (
 		<Link href={`/projects/${product.id}`}>
