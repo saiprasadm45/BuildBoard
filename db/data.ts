@@ -27,7 +27,7 @@ export const allProducts = [
       "A community platform for creators to showcase their apps, AI tools, SaaS products, and creative projects. Authentic launches, real builders, genuine feedback.",
     websiteUrl: "https://buildboard.example.com",
     tags: ["Next.js", "Project Showcasing", "SaaS", "Community"],
-    createdAt: new Date('2026-09-12'),
+    createdAt: new Date('2026-09-21'),
     approvedAt: new Date(),
     status: "approved" as const,
     submittedBy: "user@example.com",
