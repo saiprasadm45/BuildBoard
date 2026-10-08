@@ -34,6 +34,7 @@ import {getfeatureProducts} from "@/lib/products/product-select"
 // ];
 
 async function FeatureCards() {
+  "use cache";
   const featureProducts = await getfeatureProducts()
   return (
     <section className="py-25 bg-muted/20">
