@@ -9,6 +9,7 @@ import {
 	SignUpButton,
 	UserButton,
 } from "@clerk/nextjs";
+import { Suspense } from "react";
 const Logo = () => {
 	return (
 		<Link href="/" className="flex group gap-1 items-center">
@@ -46,6 +47,9 @@ export default function Header() {
 						</Link>
 					</nav>
 					<div className="flex items-center gap-3">
+						<Suspense fallback={<span>loading.....</span>}>
+
+						
 						<Show when="signed-out">
 							<SignInButton />
 							<SignUpButton>
@@ -61,6 +65,7 @@ export default function Header() {
 							</Button>
 							<UserButton />
 						</Show>
+						</Suspense>
 					</div>
 				</div>
 			</div>
