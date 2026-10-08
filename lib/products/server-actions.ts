@@ -1,0 +1,105 @@
+"use server";
+
+import { auth, currentUser } from "@clerk/nextjs/server";
+import { productSchema } from "./product-validation";
+import { constants } from "buffer";
+import { log } from "console";
+import { db } from "@/db";
+import { products } from "@/db/schema";
+import { eq } from "drizzle-orm";
+
+
+
+type FormState = {
+	message: string;
+	error?: Record<string, string[]>;
+	// error?: undefined;
+	success: boolean;
+};
+
+export async function SubmitProduct(
+	prevState: FormState | undefined,
+	formData: FormData,
+): Promise<FormState> {
+	console.log(formData);
+
+	try {
+		const { userId } = await auth();
+		if (!userId) {
+			return {
+				success: false,
+				error: { user: ["User not authenticated"] },
+				message: "User not authenticated",
+			};
+		}
+
+		//data
+
+		const user = await currentUser();
+		// console.log(user)
+		const userEmail = user?.emailAddresses[0].emailAddress;
+
+		const rawFormData = Object.fromEntries(formData.entries());
+
+		//validate-data
+
+		const validatedData = productSchema.safeParse(rawFormData);
+		// console.log(validatedData)
+		console.log(validatedData.data);
+		if (!validatedData.success) {
+			console.log(validatedData.error.flatten().fieldErrors);
+			return {
+				success: false,
+				error: validatedData.error.flatten().fieldErrors,
+				message: "Invalid data",
+			};
+		}
+
+		const { name, slug, tagline, url, description, tags } = validatedData.data;
+
+		const tagsArray = tags ? tags.filter((tag) => typeof tag === "string") : [];
+		//transform the data
+
+		// const existingProduct = await db.select().from(products)({
+		// 	where: eq(products.slug, slug),
+		// });
+
+        const existingProduct = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
+
+		if (existingProduct) {
+			return {
+				success: false,
+				error: {
+					slug: ["This slug is already taken"],
+				},
+				message: "Invalid data",
+			};
+		}
+
+		await db.insert(products).values({
+			name,
+			slug,
+			tagline,
+			description,
+			websiteUrl : url,
+			tags: tagsArray,
+			status: "pending",
+			submittedBy: userEmail,
+			userId,
+		});
+
+		return {
+			success: true,
+			error: {},
+			message: "Product submitted successfully",
+		};
+	} catch (error) {
+		console.error(error);
+
+		return {
+			success: false,
+			error: { server: ["Server error"] },
+			message: "Failed to submit product",
+		};
+	}
+}
