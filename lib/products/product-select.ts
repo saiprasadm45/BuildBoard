@@ -1,7 +1,17 @@
 import { db } from "@/db";
+import { connection } from "next/server";
 import { products } from "@/db/schema";
 import { eq,desc } from "drizzle-orm";
 export async function getfeatureProducts() {
+	"use cache";
+	const productData = await db
+		.select()
+		.from(products)
+		.where(eq(products.status, "approved")).orderBy(desc(products.voteCount));
+	return productData;
+}
+
+export async function getAllProducts() {
 	const productData = await db
 		.select()
 		.from(products)
@@ -10,7 +20,8 @@ export async function getfeatureProducts() {
 }
 
 export async function recentlyLaunchedProducts() {
-	const productData = await getfeatureProducts();
+	await connection()
+	const productData = await getAllProducts();
 	const oneweekago = new Date();
 	oneweekago.setDate(oneweekago.getDate() - 7);
 
