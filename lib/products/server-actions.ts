@@ -7,6 +7,7 @@ import { log } from "console";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { z } from "zod";
 
 
 
@@ -37,7 +38,7 @@ export async function SubmitProduct(
 
 		const user = await currentUser();
 		// console.log(user)
-		const userEmail = user?.emailAddresses[0].emailAddress;
+		const userEmail = user?.emailAddresses?.[0].emailAddress || "Anonymous";
 
 		const rawFormData = Object.fromEntries(formData.entries());
 
@@ -51,7 +52,7 @@ export async function SubmitProduct(
 			return {
 				success: false,
 				error: validatedData.error.flatten().fieldErrors,
-				message: "Invalid data",
+				message: "validation failed, please check your input",
 			};
 		}
 
@@ -66,7 +67,7 @@ export async function SubmitProduct(
 
         const existingProduct = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
 
-		if (existingProduct) {
+		if (existingProduct.length > 0) {
 			return {
 				success: false,
 				error: {
@@ -91,10 +92,18 @@ export async function SubmitProduct(
 		return {
 			success: true,
 			error: {},
-			message: "Product submitted successfully",
+			message: "Product submitted successfully! It will be reviewed shortly."
 		};
 	} catch (error) {
 		console.error(error);
+
+		if(error instanceof z.ZodError) {
+			return {
+				success: false,
+				error: error.flatten().fieldErrors,
+				message: "validation failed, please check your input",
+			};
+		}
 
 		return {
 			success: false,
