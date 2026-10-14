@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import RecentlyLaunchedProducts from "@/components/landing-page/recently-launched-products";
 import { Suspense } from "react";
+import ProductSkeleton from "@/components/products/product-skelton";
 
 export default function Home() {
 	return (
@@ -11,7 +12,11 @@ export default function Home() {
 			<Herosection />
 			<FeatureCards />
 			
-			<Suspense fallback={<span>recently launched product loading.....</span>}>
+			{/* <Suspense fallback={<span>recently launched product loading.....</span>}>
+				<RecentlyLaunchedProducts />
+			</Suspense> */}
+
+			<Suspense fallback={<ProductSkeleton />}>
 				<RecentlyLaunchedProducts />
 			</Suspense>
 		</>
