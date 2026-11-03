@@ -4,11 +4,12 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { productSchema } from "./product-validation";
 import { constants } from "buffer";
 import { log } from "console";
+import { sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
-import { eq } from "drizzle-orm";
 import { z } from "zod";
-
+import { refresh, revalidatePath } from "next/cache";
 
 
 type FormState = {
@@ -89,6 +90,8 @@ export async function SubmitProduct(
 			userId,
 		});
 
+		refresh();
+
 		return {
 			success: true,
 			error: {},
@@ -111,4 +114,73 @@ export async function SubmitProduct(
 			message: "Failed to submit product",
 		};
 	}
+}
+
+export async function upvoteButton(productId : number){
+
+	try{
+
+			const { userId } = await auth();
+		if (!userId) {
+		console.log("User not authenticated");
+			return {
+				success: false,
+				error: { user: ["User not authenticated"] },
+				message: "User not authenticated",
+			};
+		}
+
+		await db.update(products).set({voteCount : sql`GREATEST(0, vote_count + 1)`}).where(eq(products.id, productId));
+		revalidatePath("/")
+
+		refresh();
+
+		return {
+			success: true,
+			message: "upVote successful",
+		}
+
+	}catch(error){
+		console.log(error)
+		return {
+			success: false,
+			// error: { server: ["Server error"] },
+			message: "Failed to upvote for product",
+			votecount: 0
+		};
+	}
+	
+}
+
+export async function downvoteButton(productId : number){
+
+	try{
+
+			const { userId } = await auth();
+		if (!userId) {
+		console.log("User not authenticated");
+			return {
+				success: false,
+				error: { user: ["User not authenticated"] },
+				message: "User not authenticated",
+			};
+		}
+
+		await db.update(products).set({voteCount : sql`GREATEST(0, vote_count - 1)`}).where(eq(products.id, productId));
+		revalidatePath("/")
+		return {
+			success: true,
+			message: "downVote successful",
+		}
+
+	}catch(error){
+		console.log(error)
+		return {
+			success: false,
+			// error: { server: ["Server error"] },
+			message: "Failed to downvote for product",
+			votecount: 0
+		};
+	}
+	
 }
