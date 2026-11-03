@@ -4,20 +4,38 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { downvoteButton, upvoteButton } from "@/lib/products/server-actions";
+import { useOptimistic, useTransition } from "react";
 export default function VotingButton({
 	hasVoted,
-	voteCount,
+	voteCount : initialVoteCount,
 	product_id,
 }: {
 	hasVoted: boolean;
 	voteCount: number;
 	product_id: number;
 }) {
+
+	const [optimisticVoteCount, setOptimisticVoteCount] = useOptimistic(initialVoteCount, (currentCount, change: number) => currentCount + change);
+
+	const [ispending, startTransition] = useTransition();
+
+
 	const handleupVote = async () => {
-		await upvoteButton(product_id);
+	
+		startTransition(async()=>{
+		setOptimisticVoteCount(1);
+				const result = await upvoteButton(product_id);
+		console.log(result);
+		})
+
 	};
 	const handledownVote = async () => {
-		await downvoteButton(product_id);
+		
+		startTransition(async()=>{
+		setOptimisticVoteCount(-1);
+				const result = await downvoteButton(product_id);
+		console.log(result);
+		})
 	};
 	return (
 		<div
@@ -28,6 +46,7 @@ export default function VotingButton({
 			}}
 		>
 			<Button
+				disabled={ispending}
 				onClick={handleupVote}
 				variant="ghost"
 				size="icon-sm"
@@ -41,9 +60,10 @@ export default function VotingButton({
 				<ChevronUpIcon className="h-4 w-4" />
 			</Button>
 			<span className="text-sm font-semibold transition-colors text-foreground">
-				{voteCount}
+				{optimisticVoteCount}
 			</span>
 			<Button
+				disabled={ispending}
 				onClick={handledownVote}
 				variant="ghost"
 				size="icon-sm"
