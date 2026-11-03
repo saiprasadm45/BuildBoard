@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { connection } from "next/server";
 import { products } from "@/db/schema";
 import { eq,desc } from "drizzle-orm";
+
 export async function getfeatureProducts() {
 	"use cache";
 	const productData = await db
