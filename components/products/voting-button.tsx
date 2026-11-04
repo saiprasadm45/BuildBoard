@@ -10,7 +10,7 @@ export default function VotingButton({
 	voteCount : initialVoteCount,
 	product_id,
 }: {
-	hasVoted: boolean;
+	hasVoted?: boolean;
 	voteCount: number;
 	product_id: number;
 }) {
@@ -53,7 +53,7 @@ export default function VotingButton({
 				className={cn(
 					"h-8 w-8 text-primary",
 					hasVoted
-						? " bg-primary/10 hover:bg-primary/20 text-primary"
+						? " cursor-pointer bg-primary/10 hover:bg-primary/20 text-primary"
 						: "hover:bg-primary/10 hover:text-primary",
 				)}
 			>
@@ -69,7 +69,7 @@ export default function VotingButton({
 				size="icon-sm"
 				className={cn(
 					"h-8 w-8 text-primary",
-					hasVoted ? "hover:text-destructive" : "opacity-50 cursor-not-allowed",
+					hasVoted ? "cursor-pointer hover:text-destructive" : "opacity-50 cursor-not-allowed",
 				)}
 			>
 				<ChevronDownIcon className="h-4 w-4" />
