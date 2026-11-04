@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 	const hasVoted = false;
 	const tags = product.tags ?? [];
 	return (
-		<Link href={`/products/${product.id}`}>
+		<Link href={`/products/${product.slug}`}>
 			<Card className="min-h-[180px] group hover:bg-primary-foreground/10 border-solid border-gray-400 hover:shadow-2xl transition-shadow duration-300">
 				<CardHeader>
 					<div className="flex items-start gap-4">
