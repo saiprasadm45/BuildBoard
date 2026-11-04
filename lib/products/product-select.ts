@@ -34,3 +34,12 @@ export async function recentlyLaunchedProducts() {
 
 
 console.log(recentlyLaunchedProducts())
+
+export async function getProductBySlug(slug: string) {
+	"use cache";
+	const productData = await db
+		.select()
+		.from(products)
+		.where(eq(products.slug, slug));
+	return productData[0];
+}
