@@ -9,14 +9,9 @@ import {
 import { Badge } from "../ui/badge";
 import { StarIcon } from "lucide-react";
 import VotingButton from "./voting-button"
-import { InferSelectModel } from "drizzle-orm";
-import { products } from "@/db/schema";
+import { Producttype } from "@/types";
 
-type ProductCardProps = {
-	product: InferSelectModel<typeof products>;
-};
-
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product }: { product: Producttype }) {
 	const hasVoted = false;
 	const tags = product.tags ?? [];
 	return (
@@ -46,7 +41,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 				</CardHeader>
 				<CardFooter className="bg-background/50">
 					<p className="flex gap-2 items-center mt-2 flex-wrap">
-						{tags.map((tag) => (
+						{tags.map((tag: string) => (
 							<Badge key={tag} variant="secondary">
 								{tag}
 							</Badge>
