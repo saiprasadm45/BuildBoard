@@ -2,10 +2,10 @@
 import SectionHeader from "@/components/common/section-header";
 import { CompassIcon } from "lucide-react";
 import ProductExplorer from "@/components/products/product-explorer";
-import { getApprovedProducts } from "@/lib/products/product-select";
+import { getAllProducts } from "@/lib/products/product-select";
 
 export default async function ExplorePage() {
-	const ApprovedProducts = await getApprovedProducts();
+	const AllProducts = await getAllProducts();
 	return (
 		<div className="py-20">
 			<div className="wrapper">
@@ -16,7 +16,7 @@ export default async function ExplorePage() {
 						description="Browse and discover amazing projects from our community"
 					/>
 				</div>
-				<ProductExplorer products={ApprovedProducts} />
+				<ProductExplorer products={AllProducts} />
 			</div>
 		</div>
 	);

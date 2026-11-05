@@ -12,7 +12,7 @@ export async function getfeatureProducts() {
 	return productData;
 }
 
-export async function getAllProducts() {
+export async function getApprovedProducts() {
 	const productData = await db
 		.select()
 		.from(products)
@@ -20,9 +20,16 @@ export async function getAllProducts() {
 	return productData;
 }
 
+export async function getAllProducts() {
+	const productData = await db
+		.select()
+		.from(products);
+	return productData;
+}
+
 export async function recentlyLaunchedProducts() {
 	await connection()
-	const productData = await getAllProducts();
+	const productData = await getApprovedProducts();
 	const oneweekago = new Date();
 	oneweekago.setDate(oneweekago.getDate() - 7);
 
