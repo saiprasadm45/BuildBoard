@@ -79,7 +79,9 @@ export default function Header() {
 
 						
 						<Show when="signed-out">
-							<SignInButton />
+							<SignInButton >
+								<Button variant="destructive" className="cursor-pointer">Sign In</Button>
+							</SignInButton>
 							<SignUpButton>
 								<Button className="cursor-pointer">Sign Up</Button>
 							</SignUpButton>
