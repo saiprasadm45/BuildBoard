@@ -29,9 +29,9 @@ const StatsData = [
 
 const Herosection = () => {
 	return (
-		<section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
+		<section className="lg:bg-black relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
 			<div className="wrapper">
-				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-24">
+				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-27">
 					<LiveBadge />
 					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 max-w-5xl">
 						Discover what&apos;s being{" "}
@@ -53,7 +53,7 @@ const Herosection = () => {
 					<div className="flex flex-col gap-4 sm:flex-row mb-20">
 						<Button
 							nativeButton={false}
-							render={<Link href="/projects"></Link>}
+							render={<Link href="/explore"></Link>}
 							size="lg"
 							className="text-base px-8 shadow-lg"
 							variant="secondary"
