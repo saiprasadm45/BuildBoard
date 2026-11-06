@@ -15,7 +15,7 @@ front of a wider audience.
 
 ------------------------------------------------------------------------
 <p align="center">
-  <img src="/home.png" alt="Project Screenshot" width="600">
+  <img src="/public/home.png" alt="Project Screenshot" width="600">
 </p>
 
 ------------------------------------------------------------------------
