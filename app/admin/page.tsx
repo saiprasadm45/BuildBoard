@@ -16,11 +16,10 @@ export default async function AdminPage() {
 		redirect("/sign-in");
 	}
 
-	const Response = await clerkClient();
-	const User = await Response.users.getUser(userId!);
+	const client = await clerkClient();
+	const user = await client.users.getUser(userId);
 
-	const metadata = User.publicMetadata;
-	const isAdmin = metadata?.isAdmin ?? "false";
+	const isAdmin = user.publicMetadata?.isAdmin === true;
 
 	if (!isAdmin) {
 		redirect("/");
@@ -35,13 +34,6 @@ export default async function AdminPage() {
 	const pendingProducts = Allproducts.filter(
 		(product) => product.status === "pending",
 	);
-    console.log('this is pending')
-    console.log(pendingProducts)
-    console.log('this is all')
-    console.log(Allproducts)
-       console.log('this is appro')
-    console.log(approvedProducts)
-
 
 	const rejectedProducts = Allproducts.filter(
 		(product) => product.status === "rejected",
@@ -87,7 +79,9 @@ export default async function AdminPage() {
 
 				<section className="my-12">
 					<div className="section-header-with-count">
-						<h2 className="text-2xl font-bold">All Products ({Allproducts.length})</h2>
+						<h2 className="text-2xl font-bold">
+							All Products ({Allproducts.length})
+						</h2>
 					</div>
 					<div className="space-y-4">
 						{Allproducts.map((product) => (
