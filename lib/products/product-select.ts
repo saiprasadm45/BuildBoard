@@ -39,9 +39,6 @@ export async function recentlyLaunchedProducts() {
 			new Date(product.createdAt.toISOString()) >= oneweekago);
 }
 
-
-console.log(recentlyLaunchedProducts())
-
 export async function getProductBySlug(slug: string) {
 	"use cache";
 	const productData = await db
