@@ -14,6 +14,12 @@ front of a wider audience.
 [github.com/saiprasadm45/BuildBoard](https://github.com/saiprasadm45/BuildBoard)
 
 ------------------------------------------------------------------------
+<p align="center">
+  <img src="/home.png" alt="Project Screenshot" width="600">
+</p>
+
+------------------------------------------------------------------------
+
 
 ## ✨ Features
 
