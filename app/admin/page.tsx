@@ -87,7 +87,7 @@ export default async function AdminPage() {
 
 				<section className="my-12">
 					<div className="section-header-with-count">
-						<h2 className="text-2xl font-bold">All Products</h2>
+						<h2 className="text-2xl font-bold">All Products ({Allproducts.length})</h2>
 					</div>
 					<div className="space-y-4">
 						{Allproducts.map((product) => (
