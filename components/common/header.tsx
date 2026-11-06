@@ -58,7 +58,7 @@ export default function Header() {
 			<div className="wrapper px-0 min-[400px]:px-5 ">
 				<div className="h-13 flex items-center justify-between">
 					<Logo />
-					<nav className="flex -ml-5 items-center gap-1 sm:gap-3">
+					<nav className="flex -ml-12 items-center gap-0 sm:gap-3">
 						<Link
 							className="flex flex-col sm:flex-row  items-center gap-1 text-sm px-3 py-2 font-medium text-muted-foreground hover:text-foreground transition-colors hover:underline"
 							href="/"
