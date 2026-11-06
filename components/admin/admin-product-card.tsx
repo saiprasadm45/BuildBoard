@@ -1,10 +1,11 @@
 import { Producttype } from "@/types";
-import { Trash2Icon } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardDescription, CardFooter, CardTitle } from "../ui/card";
 import AdminActions from "./admin-actions";
 import { cn } from "@/lib/utils";
+import DeleteButton from "../common/delete-btn";
 
 export default function AdminProductCard({
   product,
@@ -33,14 +34,14 @@ export default function AdminProductCard({
           </CardTitle>
           <CardDescription className="flex flex-col gap-4">
             {product.tagline}
-            <div className="flex items-center gap-2">
-              {product.tags?.map((tag : 'string') => (
+            <div className="flex flex-wrap items-center gap-2">
+              {product.tags?.map((tag : string) => (
                 <Badge variant="secondary" key={tag}>
                   {tag}
                 </Badge>
               ))}
             </div>
-            <div className="flex gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 items-center text-sm text-muted-foreground">
               <p>
                 <span className="font-bold">By:</span> {product.submittedBy}
               </p>
@@ -59,17 +60,14 @@ export default function AdminProductCard({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button variant={"outline"}>Visit Website</Button>
+                  <Button variant={"outline"}>Visit Website <ExternalLink className="size-4 ml-1" /></Button>
                 </a>
               </p>
             </div>
           </CardDescription>
-          <CardFooter className="w-full">
-            <Button variant="outline">
-              <Trash2Icon className="size-4" />
-              Delete
-            </Button>
-          </CardFooter>
+          <div className="w-full">
+          <DeleteButton id={product.id} />
+          </div>
         </div>
         <div className="lg:shrink-0">
           <AdminActions status={product.status ?? ""} productId={product.id} />
