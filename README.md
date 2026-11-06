@@ -2,6 +2,10 @@
 
 > **Discover what people are building. Share what you've built.**
 
+<p align="center">
+  <img src="/public/home.png" alt="Project Screenshot" width="1000">
+</p>
+
 BuildBoard is a community-driven platform where makers, developers,
 designers, founders, and creators can showcase their projects and
 discover interesting work built by people around the world.
@@ -14,12 +18,6 @@ front of a wider audience.
 [github.com/saiprasadm45/BuildBoard](https://github.com/saiprasadm45/BuildBoard)
 
 ------------------------------------------------------------------------
-<p align="center">
-  <img src="/public/home.png" alt="Project Screenshot" width="600">
-</p>
-
-------------------------------------------------------------------------
-
 
 ## ✨ Features
 
