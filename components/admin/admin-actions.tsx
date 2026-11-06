@@ -20,7 +20,7 @@ export default function AdminActions({
     await rejectProductAction(productId);
   };
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 mb-2">
       {status === "pending" && (
         <div className="flex gap-2">
           <Button
