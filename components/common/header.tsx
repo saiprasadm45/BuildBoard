@@ -55,23 +55,23 @@ export default function Header() {
 
 	return (
 		<header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur         supports-backdrop-filter:bg-background/50">
-			<div className="wrapper sm:px-12 ">
-				<div className="h-16 flex items-center justify-between">
+			<div className="wrapper px-0 min-[400px]:px-5 ">
+				<div className="h-13 flex items-center justify-between">
 					<Logo />
-					<nav className="flex ml-[-5px] items-center gap-1 sm:gap-3">
+					<nav className="flex -ml-5 items-center gap-1 sm:gap-3">
 						<Link
 							className="flex flex-col sm:flex-row  items-center gap-1 text-sm px-3 py-2 font-medium text-muted-foreground hover:text-foreground transition-colors hover:underline"
 							href="/"
 						>
-							<HomeIcon className=" size-3 sm:size-4" />
-							<span className="text-xs sm:text-sm">Home</span>
+							<HomeIcon className=" size-3 min-[400px]:size-4" />
+							<span className="hidden sm:inline min-[400px]:text-sm">Home</span>
 						</Link>
 						<Link
 							className="flex flex-col sm:flex-row items-center gap-1 text-sm px-3 py-2 font-medium text-muted-foreground hover:text-foreground transition-colors hover:underline"
 							href="/explore"
 						>
-							<CompassIcon className="size-3 sm:size-4" />
-							<span className="text-xs sm:text-sm">Explore</span>
+							<CompassIcon className="size-3 min-[400px]:size-4" />
+							<span className="hidden sm:inline min-[400px]:text-sm">Explore</span>
 						</Link>
 					</nav>
 					<div className="flex items-center gap-3">
