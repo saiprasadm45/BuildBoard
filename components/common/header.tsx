@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CompassIcon, Ghost, HomeIcon, Leaf, UserIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import Image from "next/image"
-import { ToggleTheme } from "../lightswind/toggle-theme";
 import {
 	SignIn,
 	SignUp,
