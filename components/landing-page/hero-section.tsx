@@ -29,7 +29,7 @@ const StatsData = [
 
 const Herosection = () => {
 	return (
-		<section className="lg:bg-black relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
+		<section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
 			<div className="wrapper">
 				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-27">
 					<LiveBadge />
