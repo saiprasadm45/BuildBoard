@@ -11,7 +11,6 @@ import {
 	UserButton,
 } from "@clerk/nextjs";
 import { Suspense } from "react";
-import ThemeToggle from "./theme-toggle";
 // const Logo = () => {
 // 	return (
 // 		<Link href="/" className="flex group gap-1 items-center">
