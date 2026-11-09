@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CompassIcon, Ghost, HomeIcon, Leaf, UserIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import Image from "next/image"
+import { ToggleTheme } from "../lightswind/toggle-theme";
 import {
 	SignIn,
 	SignUp,
@@ -11,6 +12,7 @@ import {
 	UserButton,
 } from "@clerk/nextjs";
 import { Suspense } from "react";
+import ThemeToggle from "./theme-toggle";
 // const Logo = () => {
 // 	return (
 // 		<Link href="/" className="flex group gap-1 items-center">
@@ -54,11 +56,11 @@ const Logo = () => {
 export default function Header() {
 
 	return (
-		<header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur         supports-backdrop-filter:bg-background/50">
+		<header className="sticky top-0 z-50 border-b outline-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/50">
 			<div className="wrapper px-0 min-[400px]:px-5 ">
 				<div className="h-13 flex items-center justify-between">
 					<Logo />
-					<nav className="flex -ml-12 items-center gap-0 sm:gap-3">
+					<nav className="flex items-center gap-0 sm:gap-3">
 						<Link
 							className="flex flex-col sm:flex-row  items-center gap-1 text-sm px-3 py-2 font-medium text-muted-foreground hover:text-foreground transition-colors hover:underline"
 							href="/"
@@ -77,7 +79,8 @@ export default function Header() {
 					<div className="flex items-center gap-3">
 						<Suspense fallback={<span>loading.....</span>}>
 
-						
+							<ToggleTheme duration={600}
+    						animationType="circle-spread"/>
 						<Show when="signed-out">
 							<SignInButton >
 								<Button variant="destructive" className="cursor-pointer">Sign In</Button>
@@ -86,6 +89,7 @@ export default function Header() {
 								<Button className="cursor-pointer">Sign Up</Button>
 							</SignUpButton>
 						</Show>
+						{/* <ThemeToggle /> */}
 						<Show when="signed-in">
 							<Button 
 								className="hidden sm:flex"

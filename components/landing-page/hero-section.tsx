@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { AnimatedShinyText } from "../ui/animated-shiny-text";
 import { EyeIcon, RocketIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
 import StatCard from "./stats-card";
@@ -29,19 +30,26 @@ const StatsData = [
 
 const Herosection = () => {
 	return (
-		<section className="lg:bg-black relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
+		<section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
 			<div className="wrapper">
 				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-27">
+					<AnimatedShinyText shimmerWidth={50} className="mb-2">v1.0, First Release</AnimatedShinyText>
 					<LiveBadge />
 					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 max-w-5xl">
 						Discover what&apos;s being{" "}
 						<span className="bg-gradient-to-r from-neutral-700 via-fuchsia-900 to-mist-700 bg-clip-text text-transparent font-bold">
 							built
 						</span>
+						{/* <span className="bg-gradient-to-r from-neutral-500 via-neutral-900 to-neutral-500 dark:from-neutral-300 dark:via-white dark:to-neutral-400 bg-clip-text text-transparent font-bold">
+							built
+						</span> */}
 						, Share what you&apos;re{" "}
 						<span className="bg-gradient-to-r from-purple-600 via-blue-500 to-rose-500 bg-clip-text text-transparent font-bold">
 							building
 						</span>
+						{/* <span className="bg-gradient-to-r from-neutral-600 via-black to-neutral-500 dark:from-neutral-300 dark:via-white dark:to-neutral-400 bg-clip-text text-transparent font-bold">
+							building
+						</span> */}
 						.
 					</h1>
 					<p className="text-md sm:text-xl text-muted-foreground mb-7 max-w-2xl leading-relaxed">
