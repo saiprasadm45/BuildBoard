@@ -1,4 +1,5 @@
-export default function products() {
-    return (
-        <div>products</div>
-    )}
+import { redirect } from "next/navigation";
+
+export default function ProductsPage() {
+  redirect("/explore");
+}

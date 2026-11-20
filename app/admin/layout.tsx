@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import AdminSkeleton from "@/components/admin/admin-skeleton";
 
 export default function AdminLayout({
   children,
@@ -7,7 +8,7 @@ export default function AdminLayout({
 }) {
   return (
     <div>
-      <Suspense fallback={<div>Loading Admin...</div>}>{children}</Suspense>
+      <Suspense fallback={<AdminSkeleton />}>{children}</Suspense>
     </div>
   );
 }

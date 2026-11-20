@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
-import { Outfit, Eczar, Poppins } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/common/header";
-import { cn } from "@/lib/utils";
 import Footer from "@/components/common/footer";
 import { ClerkProvider } from "@clerk/nextjs";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/toaster";
 
 const outfit = Outfit({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const eczar = Eczar({
-  variable: "--font-eczar",
-  subsets: ["latin"],
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
 export const metadata: Metadata = {
-  title: "BuildBoard - Share Your Creations, Discover New Launches",
+  title: "BuildBoard — Discover What's Being Built",
   description:
     "A community platform for creators to showcase their apps, AI tools, SaaS products, and creative projects. Authentic launches, real builders, genuine feedback.",
 };
+
+// Inline script to prevent theme flash
+const themeScript = `
+(function() {
+  try {
+    var t = localStorage.getItem('bb-theme');
+    var d = (t === 'dark') || (t !== 'light' && t !== 'dark' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (d) document.documentElement.classList.add('dark');
+  } catch(e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -37,14 +38,19 @@ export default function RootLayout({
     <ClerkProvider>
       <html
         lang="en"
-        className={cn("h-full", "antialiased", outfit.variable, eczar.variable, poppins.variable)}
+        className={outfit.variable}
+        suppressHydrationWarning
       >
-        <body className="min-h-full flex flex-col">
-          <Header />
-          <main className="grow">
-             {children}
-          </main>
-          <Footer />
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        </head>
+        <body className="min-h-dvh flex flex-col antialiased">
+          <ThemeProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <Toaster />
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>

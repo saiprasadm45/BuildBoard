@@ -2,94 +2,113 @@ import SectionHeader from "@/components/common/section-header";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { ShieldIcon } from "lucide-react";
 import { redirect } from "next/navigation";
-import { cn } from "cn";
 import { getAllProducts } from "@/lib/products/product-select";
 import StatsCard from "@/components/admin/stats-card";
 import EmptyState from "@/components/common/empty-state";
 import AdminProductCard from "@/components/admin/admin-product-card";
-import { InboxIcon } from "lucide-react";
+import { InboxIcon, AlertCircleIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default async function AdminPage() {
-	const { userId } = await auth();
+  const { userId } = await auth();
 
-	if (!userId) {
-		redirect("/sign-in");
-	}
+  if (!userId) {
+    redirect("/sign-in");
+  }
 
-	const client = await clerkClient();
-	const user = await client.users.getUser(userId);
+  const client = await clerkClient();
+  const user = await client.users.getUser(userId);
 
-	const isAdmin = user.publicMetadata?.isAdmin === true;
+  const isAdmin = user.publicMetadata?.isAdmin === true;
 
-	if (!isAdmin) {
-		redirect("/");
-	}
+  if (!isAdmin) {
+    redirect("/");
+  }
 
-	const Allproducts = await getAllProducts();
+  const allProducts = await getAllProducts();
 
-	const approvedProducts = Allproducts.filter(
-		(product) => product.status === "approved",
-	);
+  const approvedProducts = allProducts.filter(
+    (product) => product.status === "approved"
+  );
 
-	const pendingProducts = Allproducts.filter(
-		(product) => product.status === "pending",
-	);
+  const pendingProducts = allProducts.filter(
+    (product) => product.status === "pending"
+  );
 
-	const rejectedProducts = Allproducts.filter(
-		(product) => product.status === "rejected",
-	);
+  const rejectedProducts = allProducts.filter(
+    (product) => product.status === "rejected"
+  );
 
-	// console.log(User);
+  return (
+    <div className="py-12 sm:py-16">
+      <div className="wrapper space-y-10">
+        <SectionHeader
+          title="Product Administration"
+          description="Review submissions, manage listings, and curate community content"
+          icon={ShieldIcon}
+        />
 
-	return (
-		<div className="py-20">
-			<div className="wrapper">
-				<div className="mb-12">
-					<SectionHeader
-						title="Product Admin"
-						description="Review and manage submitted products"
-						icon={ShieldIcon}
-					/>
-				</div>
-				<StatsCard
-					approved={approvedProducts.length}
-					pending={pendingProducts.length}
-					rejected={rejectedProducts.length}
-					all={Allproducts.length}
-				/>
+        <StatsCard
+          approved={approvedProducts.length}
+          pending={pendingProducts.length}
+          rejected={rejectedProducts.length}
+          all={allProducts.length}
+        />
 
-				<section className="my-12">
-					<div className="section-header-with-count">
-						<h2 className="text-2xl font-bold">
-							Pending Products ({pendingProducts.length})
-						</h2>
-					</div>
-					<div className="space-y-4">
-						{pendingProducts.length === 0 && (
-							<EmptyState
-								message="No pending products to review"
-								icon={InboxIcon}
-							/>
-						)}
-						{pendingProducts.map((product) => (
-							<AdminProductCard key={product.id} product={product} />
-						))}
-					</div>
-				</section>
+        {/* Pending Products Section */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                Pending Reviews
+              </h2>
+              <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 text-sm">
+                {pendingProducts.length}
+              </Badge>
+            </div>
+          </div>
 
-				<section className="my-12">
-					<div className="section-header-with-count">
-						<h2 className="text-2xl font-bold">
-							All Products ({Allproducts.length})
-						</h2>
-					</div>
-					<div className="space-y-4">
-						{Allproducts.map((product) => (
-							<AdminProductCard key={product.id} product={product} />
-						))}
-					</div>
-				</section>
-			</div>
-		</div>
-	);
+          <div className="space-y-3">
+            {pendingProducts.length === 0 ? (
+              <EmptyState
+                message="All caught up! No pending submissions need review right now."
+                icon={InboxIcon}
+              />
+            ) : (
+              pendingProducts.map((product) => (
+                <AdminProductCard key={product.id} product={product} />
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* All Products Section */}
+        <section className="space-y-4 pt-4 border-t border-border/60">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                All Submissions
+              </h2>
+              <Badge variant="secondary" className="text-xs">
+                {allProducts.length}
+              </Badge>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {allProducts.length === 0 ? (
+              <EmptyState
+                message="No products found in the database."
+                icon={InboxIcon}
+              />
+            ) : (
+              allProducts.map((product) => (
+                <AdminProductCard key={product.id} product={product} />
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
 }
