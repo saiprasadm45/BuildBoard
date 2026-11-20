@@ -1,83 +1,89 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EyeIcon, RocketIcon, UserIcon } from "lucide-react";
+import { ArrowRightIcon, EyeIcon, RocketIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
 import StatCard from "./stats-card";
 
 const LiveBadge = () => {
-	return (
-		<Badge
-			variant="outline"
-			className="px-4 py-3 mb-7 sm:py-4 text-xs sm:text-lg backdrop-blur-sm"
-		>
-			<span className="relative flex w-2 h-2 mr-1 ">
-				<span className="animate-ping w-full h-full rounded-full bg-primary absolute inline-flex opacity-75" />
-				<span className="h-2 w-2 bg-primary rounded-full relative inline-flex" />
-			</span>
-			<span className="text-muted-foreground font-medium">
-				A growing community of people who build
-			</span>
-		</Badge>
-	);
+  return (
+    <Badge
+      variant="outline"
+      className="px-3 py-3 mb-6 text-xs font-medium backdrop-blur-sm border-primary/20 bg-primary/5"
+    >
+      <span className="relative flex size-1.5 mr-1.5">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+        <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+      </span>
+      <span className="text-sm md:text-sm text-muted-foreground">
+        A growing community of Projects
+      </span>
+    </Badge>
+  );
 };
 
 const StatsData = [
-	{ icon: RocketIcon, value: "2.5k+", label: "Projects Launched" },
-	{ icon: EyeIcon, value: "50k+", label: "Monthly Visitors", hasBorder: true },
-	{ icon: UserIcon, value: "10k+", label: "Active Creators" },
+  { icon: RocketIcon, value: "2.5k+", label: "Projects Launched" },
+  { icon: EyeIcon, value: "50k+", label: "Monthly Visitors", hasBorder: true },
+  { icon: UserIcon, value: "10k+", label: "Active Creators" },
 ];
 
 const Herosection = () => {
-	return (
-		<section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20">
-			<div className="wrapper">
-				<div className="flex flex-col items-center justify-center text-center py-12 lg:py-27">
-					<LiveBadge />
-					<h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 max-w-5xl">
-						Discover what&apos;s being{" "}
-						<span className="bg-gradient-to-r from-neutral-700 via-fuchsia-900 to-mist-700 bg-clip-text text-transparent font-bold">
-							built
-						</span>
-						, Share what you&apos;re{" "}
-						<span className="bg-gradient-to-r from-purple-600 via-blue-500 to-rose-500 bg-clip-text text-transparent font-bold">
-							building
-						</span>
-						.
-					</h1>
-					<p className="text-md sm:text-xl text-muted-foreground mb-7 max-w-2xl leading-relaxed">
-						A place to share the things you’re building — from apps and AI tools
-						to SaaS products and creative side projects. Discover what others
-						are launching, get genuine feedback, and find your next favorite
-						project.
-					</p>
-					<div className="flex flex-col gap-4 sm:flex-row mb-20">
-						<Button
-							nativeButton={false}
-							render={<Link href="/explore"></Link>}
-							size="lg"
-							className="text-base px-8 shadow-lg"
-							variant="secondary"
-						>
-							Explore Projects
-						</Button>
-						<Button
-							nativeButton={false}
-							render={<Link href="/submit"></Link>}
-							size="lg"
-							className="text-base px-8 shadow-lg"
-						>
-							Share Your Project
-						</Button>
-					</div>
-					<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-2xl w-full ">
-						{StatsData.map((stat) => (
-							<StatCard key={stat.label} {...stat} />
-						))}
-					</div>
-				</div>
-			</div>
-		</section>
-	);
+  return (
+    <section className="min-h-dvh relative overflow-hidden">
+      {/* Subtle decorative background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/[0.03] rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-accent/[0.03] rounded-full blur-3xl" />
+      </div>
+
+      <div className="wrapper">
+        <div className="flex flex-col items-center justify-center text-center py-16 sm:py-20 lg:py-28">
+          <LiveBadge />
+
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-10 max-w-4xl text-balance animate-fade-in-up">
+            Discover what&apos;s being{" "}
+            <span className="text-primary">built</span>,
+            <br className="hidden sm:block" />
+            {" "}share what you&apos;re{" "}
+            <span className="text-accent">building</span>.
+          </h1>
+
+          <p className="text-base sm:text-xl text-muted-foreground mb-12 max-w-2xl leading-relaxed animate-fade-in-up" style={{ animationDelay: "100ms" }}>
+            A place for builders to share apps, AI tools, SaaS products, and
+            creative side projects. Get discovered, receive genuine feedback, and
+            find your next favorite project.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 mb-21 animate-fade-in-up" style={{ animationDelay: "200ms" }}>
+            <Button
+              nativeButton={false}
+              render={<Link href="/explore"></Link>}
+              size="lg"
+              className="text-sm px-5 h-10"
+              variant="outline"
+            >
+              Explore Projects
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link href="/submit"></Link>}
+              size="lg"
+              className="text-sm px-5 h-10"
+            >
+              Share Your Project
+              <ArrowRightIcon className="size-4 ml-1" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-lg sm:max-w-xl w-full animate-fade-in-up" style={{ animationDelay: "300ms" }}>
+            {StatsData.map((stat) => (
+              <StatCard key={stat.label} {...stat} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Herosection;

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
+
 type StatCardProps = {
   icon: LucideIcon;
   value: string;
@@ -14,12 +15,21 @@ export default function StatCard({
   hasBorder,
 }: StatCardProps) {
   return (
-    <div className={cn("space-y-2", hasBorder && "sm:border-x sm:border-border/50  ")}>
-      <div className="flex items-center justify-center gap-2">
-        <Icon className="size-5 text-primary" />
-        <p className="text-2xl sm:text-3xl font-bold ">{value}</p>
+    <div
+      className={cn(
+        "flex flex-col items-center gap-1.5 py-2",
+        hasBorder && "sm:border-x sm:border-border/50"
+      )}
+    >
+      <div className="flex items-center gap-2">
+        <Icon className="size-4 text-primary" />
+        <span className="text-2xl sm:text-3xl font-bold tracking-tight">
+          {value}
+        </span>
       </div>
-      <p className="text-sm text-muted-foreground">{label}</p>
+      <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
+        {label}
+      </span>
     </div>
   );
 }
