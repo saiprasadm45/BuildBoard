@@ -17,6 +17,8 @@ export const approveProductAction = async (productId: Producttype["id"]) => {
       .where(eq(products.id, productId));
 
     revalidatePath("/admin");
+    revalidatePath("/workplace");
+    revalidatePath("/explore");
 
     return {
       success: true,
@@ -40,6 +42,7 @@ export const rejectProductAction = async (productId: Producttype["id"]) => {
       .where(eq(products.id, productId));
 
     revalidatePath("/admin");
+    revalidatePath("/workplace");
 
     return {
       success: true,
@@ -79,6 +82,8 @@ export async function deleteProductAction(id: number) {
     await deleteproduct(id);
 
     revalidatePath("/products");
+    revalidatePath("/workplace");
+    revalidatePath("/admin");
 
     return {
       success: true,
