@@ -7,9 +7,10 @@ import { log } from "console";
 import { sql } from "drizzle-orm";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { products } from "@/db/schema";
+import { products, votes } from "@/db/schema";
 import { z } from "zod";
 import { refresh, revalidatePath } from "next/cache";
+import { and } from "drizzle-orm";
 
 
 type FormState = {
@@ -116,71 +117,116 @@ export async function SubmitProduct(
 	}
 }
 
-export async function upvoteButton(productId : number){
+export async function voteOnProduct(
+  productId: number,
+  targetVote: "up" | "down"
+) {
+  try {
+    const { userId } = await auth();
+    if (!userId) {
+      return {
+        success: false,
+        error: { user: ["User not authenticated"] },
+        message: "You must be signed in to vote",
+      };
+    }
 
-	try{
+    // Check existing vote
+    const [existingVote] = await db
+      .select()
+      .from(votes)
+      .where(and(eq(votes.userId, userId), eq(votes.productId, productId)))
+      .limit(1);
 
-			const { userId } = await auth();
-		if (!userId) {
-		console.log("User not authenticated");
-			return {
-				success: false,
-				error: { user: ["User not authenticated"] },
-				message: "User not authenticated",
-			};
-		}
+    if (!existingVote) {
+      // First-time vote
+      await db.insert(votes).values({
+        userId,
+        productId,
+        voteType: targetVote,
+      });
 
-		await db.update(products).set({voteCount : sql`GREATEST(0, vote_count + 1)`}).where(eq(products.id, productId));
-		revalidatePath("/")
+      const countDelta = targetVote === "up" ? 1 : -1;
+      await db
+        .update(products)
+        .set({
+          voteCount: sql`GREATEST(0, vote_count + ${countDelta})`,
+        })
+        .where(eq(products.id, productId));
 
-		refresh();
+      revalidatePath("/");
+      revalidatePath("/explore");
 
-		return {
-			success: true,
-			message: "upVote successful",
-		}
+      return {
+        success: true,
+        message: targetVote === "up" ? "Upvoted!" : "Downvoted",
+        userVote: targetVote,
+        delta: countDelta,
+      };
+    }
 
-	}catch(error){
-		console.log(error)
-		return {
-			success: false,
-			// error: { server: ["Server error"] },
-			message: "Failed to upvote for product",
-			votecount: 0
-		};
-	}
-	
+    if (existingVote.voteType === targetVote) {
+      // Already voted with the same direction
+      return {
+        success: true,
+        message: `You already ${targetVote}voted this product`,
+        userVote: targetVote,
+        delta: 0,
+      };
+    }
+
+    // Switching vote direction (up -> down or down -> up)
+    await db
+      .update(votes)
+      .set({ voteType: targetVote })
+      .where(eq(votes.id, existingVote.id));
+
+    // If switching down -> up: +2; if up -> down: -2
+    const switchDelta = targetVote === "up" ? 2 : -2;
+    await db
+      .update(products)
+      .set({
+        voteCount: sql`GREATEST(0, vote_count + ${switchDelta})`,
+      })
+      .where(eq(products.id, productId));
+
+    revalidatePath("/");
+    revalidatePath("/explore");
+
+    return {
+      success: true,
+      message: `Changed vote to ${targetVote}vote`,
+      userVote: targetVote,
+      delta: switchDelta,
+    };
+  } catch (error) {
+    console.error("Vote error:", error);
+    return {
+      success: false,
+      message: "Failed to record vote",
+    };
+  }
 }
 
-export async function downvoteButton(productId : number){
+export async function upvoteButton(productId: number) {
+  return voteOnProduct(productId, "up");
+}
 
-	try{
+export async function downvoteButton(productId: number) {
+  return voteOnProduct(productId, "down");
+}
 
-			const { userId } = await auth();
-		if (!userId) {
-		console.log("User not authenticated");
-			return {
-				success: false,
-				error: { user: ["User not authenticated"] },
-				message: "User not authenticated",
-			};
-		}
-
-		await db.update(products).set({voteCount : sql`GREATEST(0, vote_count - 1)`}).where(eq(products.id, productId));
-		revalidatePath("/")
-		return {
-			success: true,
-			message: "downVote successful",
-		}
-
-	}catch(error){
-		console.log(error)
-		return {
-			success: false,
-			// error: { server: ["Server error"] },
-			message: "Failed to downvote for product",
-			votecount: 0
-		};
-	}
-	
+export async function getUserVoteAction(productId: number): Promise<"up" | "down" | null> {
+  try {
+    const { userId } = await auth();
+    if (!userId) return null;
+    const [existing] = await db
+      .select({ voteType: votes.voteType })
+      .from(votes)
+      .where(and(eq(votes.userId, userId), eq(votes.productId, productId)))
+      .limit(1);
+    return (existing?.voteType as "up" | "down") || null;
+  } catch {
+    return null;
+  }
 }
