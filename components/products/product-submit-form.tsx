@@ -1,139 +1,182 @@
 "use client";
+
 import { Button } from "../ui/button";
 import { FormField } from "../forms/form-field";
-import { Label } from "../ui/label";
-import { Loader2Icon, SparkleIcon } from "lucide-react";
-import {SubmitProduct} from "@/lib/products/server-actions"
-import { useActionState} from 'react'
+import { CheckCircle2Icon, Loader2Icon, SparklesIcon, ExternalLinkIcon } from "lucide-react";
+import { SubmitProduct } from "@/lib/products/server-actions";
+import { useActionState, useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { toast } from "@/hooks/use-toast";
 
-
-	const initialState = {
-		message: "",
-		error: undefined,
-		success: false,
-	};
+const initialState = {
+  message: "",
+  error: undefined,
+  success: false,
+};
 
 export default function ProductSubmitForm() {
-	const [state, formAction, ispending] = useActionState(SubmitProduct, initialState);
+  const [state, formAction, isPending] = useActionState(SubmitProduct, initialState);
+  const [productName, setProductName] = useState("");
+  const [slug, setSlug] = useState("");
+  const prevSuccess = useRef(false);
 
-	const {error, message, success} = state;
+  const { error, message, success } = state;
 
-	return (
-		<form className="space-y-4" action={formAction}>
-			<FormField
-				label="Product Name"
-				id="name"
-				name="name"
-				placeholder="My Awesome Project"
-				required
-				onChange={() => {}}
-				error={error?.name}
-			/>
-            <FormField
-                label="Slug"
-                id="slug"
-                name="slug"
-                placeholder="my-awesome-project"
-                required
-                onChange={() => {}}
-                helperText="URL-friendly version of your product name."
-                error={error?.slug}
-            />
+  // Show toast on submission results
+  useEffect(() => {
+    if (success && !prevSuccess.current) {
+      toast.success({
+        title: "Submitted!",
+        description: message || "Your project has been submitted for review.",
+      });
+    } else if (!success && message && message !== "") {
+      toast.destructive({
+        title: "Submission failed",
+        description: message,
+      });
+    }
+    prevSuccess.current = success;
+  }, [success, message]);
 
-            <FormField
-                label="Description"
-                id="description"
-                name="description"
-                placeholder="Tell us about your product"
-                textarea
-                onChange={() => {}}
-                error={error?.description}
-            />
+  // Auto-generate slug from name if slug hasn't been manually edited
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const val = e.target.value;
+    setProductName(val);
+    const generatedSlug = val
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    setSlug(generatedSlug);
+  };
 
-            <FormField
-                label="Tagline"
-                id="tagline"
-                name="tagline"
-                placeholder="A brief description of your product"
-                onChange={() => {}}
-                error={error?.tagline}
-            />
+  if (success) {
+    return (
+      <div className="rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center space-y-4 animate-fade-in-up">
+        <div className="inline-flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary mx-auto">
+          <CheckCircle2Icon className="size-6" />
+        </div>
+        <h3 className="text-xl font-bold text-foreground">Product Submitted!</h3>
+        <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+          {message || "Your project has been submitted successfully and is queued for community review."}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <Button
+            nativeButton={false}
+            render={<Link href="/explore"></Link>}
+            variant="default"
+            size="default"
+            className="cursor-pointer"
+          >
+            Explore Other Products
+          </Button>
+          <Button
+            variant="outline"
+            size="default"
+            onClick={() => window.location.reload()}
+            className="cursor-pointer"
+          >
+            Submit Another
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
-            <FormField
-                label="Website Url"
-                id="url"
-                name="url"
-                placeholder="https://yourwebsite.com"
-                required
-                onChange={() => {}}
-                helperText="Enter your product's website URL. Make sure to include the full URL, including 'https://'."
-                error={error?.url}
-            />
-            <FormField
-                label="Tags"
-                id="tags"
-                name="tags"
-                placeholder="AI, Productivity, SaaS"
-                onChange={() => {}}
-                   helperText="Comma-separated tags(e.g. Ai, SaaS, Productivity)"
-                error={error?.tags}
-            />
-            <Button type="submit" size="lg" className="w-full cursor-pointer mt-2.5">
-			   {ispending ? <Loader2Icon className="mr-2 h-4 w-4 animate-spin" /> : (<><SparkleIcon className="mr-2 h-4 w-4" /> Submit Product</>)}
-			</Button>
-			{/* <div className="space-y-2">
-				<Label htmlFor="name">Product Name</Label>
-				<input
-					type="text"
-					id="name"
-					name="name"
-					placeholder="My Awesome Project"
-					required
-					onChange={() => {}}
-				/>
-			</div>
-			<div className="space-y-2">
-				<Label htmlFor="slug">Slug</Label>
-				<input
-					type="text"
-					id="slug"
-					name="slug"
-					placeholder="My Awesome Project"
-					required
-					onChange={() => {}}
-				/>
-			</div>
-			<div className="space-y-2">
-				<Label htmlFor="tagline">Tagline</Label>
-				<input
-					type="text"
-					id="tagline"
-					name="tagline"
-					placeholder="-"
-					onChange={() => {}}
-				/>
-			</div>
-			<div className="space-y-2">
-				<Label htmlFor="url">Website Url</Label>
-				<input
-					type="text"
-					id="url"
-					name="url"
-					placeholder="https://yourwebsite.com"
-					required
-					onChange={() => {}}
-				/>
-			</div>
-			<div className="space-y-2">
-				<Label htmlFor="tags">Tags</Label>
-				<input
-					type="text"
-					id="tags"
-					name="tags"
-					placeholder="AI, Productivity, SaaS"
-					onChange={() => {}}
-				/>
-			</div> */}
-		</form>
-	);
+  return (
+    <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs">
+      <form className="space-y-5" action={formAction}>
+        {message && !success && (
+          <div className="p-3.5 rounded-xl border border-destructive/20 bg-destructive/5 text-destructive text-sm font-medium animate-fade-in">
+            {message}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <FormField
+            label="Product Name"
+            id="name"
+            name="name"
+            placeholder="e.g. Acme Studio"
+            required
+            onChange={handleNameChange}
+            error={error?.name}
+          />
+
+          <FormField
+            label="Slug"
+            id="slug"
+            name="slug"
+            placeholder="e.g. acme-studio"
+            required
+            defaultValue={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            helperText="Unique URL path: buildboard.com/products/slug"
+            error={error?.slug}
+          />
+        </div>
+
+        <FormField
+          label="Tagline"
+          id="tagline"
+          name="tagline"
+          placeholder="A short, catchy one-line description"
+          helperText="Max 200 characters. Shown on project cards and search listings."
+          error={error?.tagline}
+        />
+
+        <FormField
+          label="Description"
+          id="description"
+          name="description"
+          placeholder="Tell the community what problem your product solves, how you built it, and who it's for..."
+          textarea
+          error={error?.description}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <FormField
+            label="Website URL"
+            id="url"
+            name="url"
+            placeholder="https://example.com"
+            required
+            helperText="Include the full URL starting with https://"
+            error={error?.url}
+          />
+
+          <FormField
+            label="Tags"
+            id="tags"
+            name="tags"
+            placeholder="AI, SaaS, Productivity, Design"
+            required
+            helperText="Comma-separated categories for discovery"
+            error={error?.tags}
+          />
+        </div>
+
+        <div className="pt-3">
+          <Button
+            type="submit"
+            disabled={isPending}
+            size="lg"
+            className="w-full h-11 text-sm font-semibold cursor-pointer rounded-xl transition-all"
+          >
+            {isPending ? (
+              <>
+                <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
+                Submitting your project...
+              </>
+            ) : (
+              <>
+                <SparklesIcon className="mr-2 h-4 w-4" />
+                Submit Project for Review
+              </>
+            )}
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
 }
